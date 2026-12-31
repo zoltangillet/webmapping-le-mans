@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="initial-scale=1,user-scalable=no,maximum-scale=1,width=device-width,viewport-fit=cover">
+        <meta name="mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <link rel="stylesheet" href="./resources/ol.css">
+        <link rel="stylesheet" href="resources/fontawesome-all.min.css">
+        <link href="resources/photon-geocoder-autocomplete.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="./resources/ol-layerswitcher.css">
+        <link rel="stylesheet" href="./resources/qgis2web.css">
+        <style>
+        html, body {
+            background-color: #ffffff;
+        }
+        .ol-control > * {
+            background-color: #f8f8f8!important;
+            color: #444444!important;
+            border-radius: 0px;
+        }
+        .ol-attribution a, .gcd-gl-input::placeholder, .search-layer-input-search::placeholder {
+            color: #444444!important;
+        }
+        .search-layer-input-search {
+            background-color: #f8f8f8!important;
+        }
+        .ol-control > *:focus, .ol-control >*:hover {
+            background-color: rgba(248, 248, 248, 0.7)!important;
+        } 
+        .ol-control {
+            background-color: rgba(255,255,255,.4) !important;
+            padding: 2px !important;
+        } 
+        </style>
+
+        <link rel="stylesheet" href="./custom_code/custom.css">
+        <style>
+        html, body, #map {
+            width: 100%;
+            height: 100%;
+            padding: 0;
+            margin: 0;
+        }
+        </style>
+        <title>Webmapping Le Mans</title>
+        <style>
+        #titre-carte { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); z-index: 1;
+            max-width: 60%; padding: 8px 20px; background: rgba(255,255,255,.9); color: #000;
+            font-family: sans-serif; text-align: center; pointer-events: none; }
+        #titre-carte strong { display: block; font-size: 24px; }
+        #titre-carte span { display: block; font-size: 17px; }
+        </style>
+    </head>
+    <body>
+        <div id="map">
+            <div id="popup" class="ol-popup">
+                <a href="#" id="popup-closer" class="ol-popup-closer"></a>
+                <div id="popup-content"></div>
+            </div>
+        </div>
+        <script src="resources/qgis2web_expressions.js"></script>
+<script src="resources/proj4.js"></script>
+        <script>proj4.defs('EPSG:2154','+proj=lcc +lat_0=46.5 +lon_0=3 +lat_1=49 +lat_2=44 +x_0=700000 +y_0=6600000 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs');</script>
+        <script src="./resources/functions.js"></script>
+        <script src="./resources/ol.js"></script>
+        <script src="./resources/ol-layerswitcher.js"></script>
+        <script src="resources/photon-geocoder-autocomplete.min.js"></script>
+        <script src="resources/olms.js"></script>
+        <script src="layers/Occupationdessolsen2019_3.js"></script><script src="layers/Occupationdessolsen1969_4.js"></script><script src="layers/tampon_5.js"></script><script src="layers/PourcentagedeparcsparIRIS_6.js"></script><script src="layers/LeMans_7.js"></script><script src="layers/DensitdepopulationparIRIS_8.js"></script><script src="layers/LeMans_9.js"></script><script src="layers/CLC5classes_10.js"></script><script src="layers/PleAutomobileTechnologique_11.js"></script><script src="layers/Centreville_12.js"></script><script src="layers/CitPlantagent_13.js"></script><script src="layers/Coursdeauprincipaux_14.js"></script><script src="layers/Aroport_15.js"></script><script src="layers/Routesimportantes_16.js"></script><script src="layers/Voiesdetrain_17.js"></script><script src="layers/Voiesdetramway_18.js"></script><script src="layers/Arrtsdetramway_19.js"></script><script src="layers/GareSNCF_20.js"></script><script src="layers/Mairie_21.js"></script><script src="layers/LeMans_22.js"></script>
+        <script src="styles/Occupationdessolsen2019_3_style.js"></script><script src="styles/Occupationdessolsen1969_4_style.js"></script><script src="styles/tampon_5_style.js"></script><script src="styles/PourcentagedeparcsparIRIS_6_style.js"></script><script src="styles/LeMans_7_style.js"></script><script src="styles/DensitdepopulationparIRIS_8_style.js"></script><script src="styles/LeMans_9_style.js"></script><script src="styles/CLC5classes_10_style.js"></script><script src="styles/PleAutomobileTechnologique_11_style.js"></script><script src="styles/Centreville_12_style.js"></script><script src="styles/CitPlantagent_13_style.js"></script><script src="styles/Coursdeauprincipaux_14_style.js"></script><script src="styles/Aroport_15_style.js"></script><script src="styles/Routesimportantes_16_style.js"></script><script src="styles/Voiesdetrain_17_style.js"></script><script src="styles/Voiesdetramway_18_style.js"></script><script src="styles/Arrtsdetramway_19_style.js"></script><script src="styles/GareSNCF_20_style.js"></script><script src="styles/Mairie_21_style.js"></script><script src="styles/LeMans_22_style.js"></script>
+        <script src="./layers/layers.js" type="text/javascript"></script> 
+        <script src="./resources/Autolinker.min.js"></script>
+        <script src="./resources/qgis2web.js"></script>        
+        <script src="./custom_code/custom.js"></script>
+        <style>
+        .layer-switcher:not(.exercices) { display: none !important; }
+        /* La pointe de l'info-bulle arrive sous la souris : elle ne doit pas intercepter le clic */
+        .ol-popup:before, .ol-popup:after { pointer-events: none; }
+        /* Le bouton reste visible quand la liste est ouverte, pour pouvoir la refermer */
+        .layer-switcher.exercices.shown > button { display: block; flex: none; align-self: flex-end; }
+        </style>
+        <script>
+        (function () {
+            // À ADAPTER : nom de chaque exercice et couches qu'il contient
+            var exercices = [
+                { nom: 'Exercice 1', titre: 'Présentation de la commune du Mans', cadre: 'LeMans_22', avecCircuit: true, couches: ['CLC5classes_10', 'PleAutomobileTechnologique_11', 'Centreville_12',
+                    'CitPlantagent_13', 'Coursdeauprincipaux_14', 'Aroport_15', 'Routesimportantes_16', 'Voiesdetrain_17',
+                    'Voiesdetramway_18', 'Arrtsdetramway_19', 'GareSNCF_20', 'Mairie_21', 'LeMans_22'] },
+                { nom: 'Exercice 2', titre: 'Densité de population par IRIS au Mans en 2023', cadre: 'LeMans_22', couches: ['DensitdepopulationparIRIS_8', 'LeMans_9'] },
+                { nom: 'Exercice 3', titre: 'Part de la superficie des IRIS occupée par des parcs au Mans en 2026', cadre: 'LeMans_22', couches: ['PourcentagedeparcsparIRIS_6', 'LeMans_7'] },
+                { nom: 'Exercice 4', titresChoix: ['Occupation du sol en 1969 dans le quartier des Sablons',
+                    'Occupation du sol en 2019 dans le quartier des Sablons'], cadre: 'tampon_5', auChoix: ['Occupationdessolsen1969_4', 'Occupationdessolsen2019_3'], couches: ['Occupationdessolsen2019_3', 'Occupationdessolsen1969_4', 'tampon_5'] }
+            ];
+
+            // On retient l'état coché/décoché de chaque couche
+            exercices.forEach(function (ex) {
+                ex.etat = ex.couches.map(function (id) {
+                    var couche = window['lyr_' + id];
+                    if (!couche) { console.warn('Couche introuvable : lyr_' + id); return null; }
+                    return { couche: couche, visible: couche.getVisible() };
+                }).filter(Boolean);
+            });
+
+            function cadrer(ex) {
+                var id = ex.cadre;
+                var couche = window['lyr_' + id];
+                var etendue = couche && couche.getSource().getExtent && couche.getSource().getExtent();
+                if (!etendue || !isFinite(etendue[0])) { console.warn('Pas d\'emprise pour lyr_' + id); return; }
+                var marge = 20;
+                if (ex.avecCircuit) {
+                    var c = window.lyr_PleAutomobileTechnologique_11.getSource().getExtent();
+                    etendue = [Math.min(etendue[0], c[0]), Math.min(etendue[1], c[1]),
+                        Math.max(etendue[2], c[2]), Math.max(etendue[3], c[3])];
+                    marge = 40; // léger dézoom en plus
+                }
+                // En haut, on réserve la place prise par le titre
+                var haut = bandeau.offsetTop + bandeau.offsetHeight + marge;
+                // À droite, on réserve la place de la liste quand elle est ouverte (sauf petit écran)
+                var liste = document.querySelector('.layer-switcher.exercices.shown');
+                var droite = liste && map.getSize()[0] > 700 ? liste.offsetWidth + marge : marge;
+                map.getView().fit(etendue, { size: map.getSize(), padding: [haut, droite, window.innerWidth <= 650 ? marge + 60 : marge, marge] });
+            }
+
+            // Couches « l'une ou l'autre » : seule la première est affichée au départ
+            exercices.forEach(function (ex) {
+                ex.choix = (ex.auChoix || []).map(function (id) { return window['lyr_' + id]; });
+                ex.etat.forEach(function (e) {
+                    var rang = ex.choix.indexOf(e.couche);
+                    if (rang !== -1) { e.visible = rang === 0; }
+                });
+            });
+
+            // Titre de la carte affichée
+            var bandeau = document.createElement('div');
+            bandeau.id = 'titre-carte';
+            bandeau.innerHTML = '<strong>Webmapping Le Mans</strong><span></span>';
+            map.getViewport().appendChild(bandeau);
+            var sousTitre = bandeau.querySelector('span');
+            function majTitre(ex) {
+                var texte = ex.titre || '';
+                ex.choix.forEach(function (c, i) {
+                    if (c && c.getVisible()) { texte = ex.titresChoix[i]; }
+                });
+                sousTitre.textContent = texte;
+            }
+
+            var actif = null;
+            function afficher(choisi) {
+                if (actif) {
+                    actif.etat.forEach(function (e) { e.visible = e.couche.getVisible(); });
+                }
+                exercices.forEach(function (ex) {
+                    ex.etat.forEach(function (e) { e.couche.setVisible(ex === choisi && e.visible); });
+                });
+                // Recadre seulement quand la zone change (1 à 3 <-> 4)
+                                actif = choisi;
+                // Ferme la fenêtre d'info et met à jour les cases de la liste des couches
+                var fermer = document.getElementById('popup-closer');
+                if (fermer && fermer.onclick) { fermer.click(); }
+                montrerCouches(choisi);
+                majTitre(choisi);
+                cadrer(choisi);
+            }
+
+            // Cases à cocher et légendes des couches, sous l'exercice actif seulement
+            function montrerCouches(choisi) {
+                exercices.forEach(function (ex) {
+                    if (!ex.zone) { return; }
+                    ex.zone.innerHTML = '';
+                    if (ex !== choisi) { return; }
+                    ex.etat.slice().reverse().forEach(function (e, i) {
+                        var exclusive = ex.choix.indexOf(e.couche) !== -1;
+                        var coche = ligne(ex.zone, exclusive ? 'radio' : 'checkbox', 'couche-' + i, e.couche.get('title') || '');
+                        if (exclusive) { coche.name = 'sous-choix'; }
+                        coche.checked = e.couche.getVisible();
+                        coche.onchange = function () {
+                            if (!exclusive) { e.couche.setVisible(coche.checked); return; }
+                            ex.choix.forEach(function (c) { if (c) { c.setVisible(c === e.couche); } });
+                            majTitre(ex);
+                        };
+                    });
+                });
+            }
+
+            // Une ligne de la liste, construite comme dans l'ancien bouton
+            function ligne(liste, type, id, titre) {
+                var li = document.createElement('li');
+                li.className = 'layer';
+                var input = document.createElement('input');
+                input.type = type;
+                input.id = id;
+                var label = document.createElement('label');
+                label.htmlFor = id;
+                label.innerHTML = titre;
+                li.appendChild(input);
+                li.appendChild(label);
+                liste.appendChild(li);
+                return input;
+            }
+
+            var boite = document.createElement('div');
+            boite.className = 'layer-switcher exercices ol-unselectable ol-control';
+            var bouton = document.createElement('button');
+            bouton.type = 'button';
+            bouton.title = 'Exercices';
+            var panneau = document.createElement('div');
+            panneau.className = 'panel';
+            var liste = document.createElement('ul');
+
+            exercices.forEach(function (ex, i) {
+                var radio = ligne(liste, 'radio', 'exercice-' + i, ex.nom);
+                radio.name = 'exercice';
+                radio.checked = i === 0;
+                radio.onchange = function () { afficher(ex); };
+                ex.zone = document.createElement('ul');
+                liste.appendChild(ex.zone);
+            });
+
+            // Fonds de carte : le groupe de couches qui ne fait partie d'aucun exercice
+            var deja = [];
+            exercices.forEach(function (ex) { ex.etat.forEach(function (e) { deja.push(e.couche); }); });
+            function contientExercice(c) {
+                return deja.indexOf(c) !== -1 ||
+                    (!!c.getLayers && c.getLayers().getArray().some(contientExercice));
+            }
+            var racine = map.getLayers().getArray();
+            var groupe = racine.filter(function (c) { return c.getLayers && !contientExercice(c); })[0];
+            var fonds = groupe ? groupe.getLayers().getArray().slice() : racine.filter(function (c) {
+                return deja.indexOf(c) === -1 && (c instanceof ol.layer.Tile || c instanceof ol.layer.VectorTile);
+            });
+            fonds.reverse();
+
+            if (fonds.length) {
+                // Par défaut : le fond dont le nom contient « topo »
+                var defaut = fonds.filter(function (f) { return /topo/i.test(f.get('title')); })[0];
+                if (!defaut) {
+                    console.warn('Aucun fond de carte « topo » trouvé');
+                    defaut = fonds.filter(function (f) { return f.getVisible(); })[0] || fonds[0];
+                }
+                var choisirFond = function (choisi) {
+                    if (groupe) { groupe.setVisible(true); }
+                    fonds.forEach(function (f) { f.setVisible(f === choisi); });
+                };
+
+                var li = document.createElement('li');
+                li.className = 'group';
+                var titre = document.createElement('label');
+                titre.innerHTML = (groupe && groupe.get('title')) || 'Fonds de carte';
+                var sous = document.createElement('ul');
+                li.appendChild(titre);
+                li.appendChild(sous);
+                liste.appendChild(li);
+                fonds.forEach(function (f, i) {
+                    var radio = ligne(sous, 'radio', 'fond-' + i, f.get('title') || 'Fond ' + (i + 1));
+                    radio.name = 'fond';
+                    radio.checked = f === defaut;
+                    radio.onchange = function () { choisirFond(f); };
+                });
+                choisirFond(defaut);
+            }
+
+            panneau.appendChild(liste);
+            boite.appendChild(bouton);
+            boite.appendChild(panneau);
+
+            // S'ouvre au survol (ou au clic sur l'icône), ne se referme qu'au clic (icône ou carte)
+            function basculer(ouvert) {
+                if (boite.classList.contains('shown') === ouvert) { return; }
+                boite.classList.toggle('shown', ouvert);
+                cadrer(actif);
+            }
+            boite.onpointerenter = function (e) { if (e.pointerType === 'mouse') { basculer(true); } };
+            bouton.onclick = function () { basculer(!boite.classList.contains('shown')); bouton.blur(); };
+            map.on('singleclick', function () { basculer(false); });
+
+            // Même emplacement que l'ancien bouton
+            var ancien = document.querySelector('.layer-switcher');
+            if (ancien) {
+                ancien.parentNode.insertBefore(boite, ancien);
+            } else {
+                map.addControl(new ol.control.Control({ element: boite }));
+            }
+            afficher(exercices[0]);
+        })();
+        </script>
+        <style>
+        .ol-scale-line, .ol-scale-bar { display: none !important; }
+        .echelle { position: absolute; left: 12px; bottom: 12px; padding: 4px 24px 6px 12px;
+            background: rgba(255,255,255,.75); font: 12px sans-serif; color: #000; pointer-events: none; }
+        .echelle .textes { position: relative; height: 16px; }
+        .echelle .textes span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+        .echelle .barre { display: flex; height: 8px; border: 1px solid #000; }
+        .echelle .barre i { flex: 1; background: #fff; }
+        .echelle .barre i:nth-child(odd) { background: #000; }
+        </style>
+        <script>
+        (function () {
+            var boite = document.createElement('div');
+            boite.className = 'echelle ol-unselectable';
+            boite.innerHTML = '<div class="textes"><span></span><span></span><span></span></div>' +
+                '<div class="barre"><i></i><i></i><i></i><i></i></div>';
+            map.addControl(new ol.control.Control({ element: boite }));
+            var textes = boite.querySelectorAll('span');
+            var barre = boite.querySelector('.barre');
+
+            function majEchelle() {
+                var vue = map.getView();
+                if (!vue.getCenter()) { return; }
+                // Mètres réels par pixel au centre de la carte
+                var mpp = ol.proj.getPointResolution(vue.getProjection(), vue.getResolution(), vue.getCenter(), 'm');
+                // Longueur ronde (1, 2 ou 5) qui tient dans 200 px
+                var max = mpp * 200;
+                var puissance = Math.pow(10, Math.floor(Math.log(max) / Math.LN10));
+                var longueur = (max >= 5 * puissance ? 5 : max >= 2 * puissance ? 2 : 1) * puissance;
+                var largeur = longueur / mpp;
+                var km = longueur >= 1000;
+                var total = km ? longueur / 1000 : longueur;
+                barre.style.width = largeur + 'px';
+                [0, 0.5, 1].forEach(function (part, i) {
+                    textes[i].textContent = (total * part).toLocaleString('fr-FR') +
+                        (part === 1 ? (km ? ' km' : ' m') : '');
+                    textes[i].style.left = (largeur * part) + 'px';
+                });
+            }
+
+            map.on('moveend', majEchelle);
+            map.getView().on('change:resolution', majEchelle);
+            majEchelle();
+        })();
+        </script>
+        <style>
+        .nord { position: absolute; left: 14px; bottom: 66px; width: 42px; pointer-events: none; }
+        .nord svg { display: block; width: 100%; }
+        </style>
+        <script>
+        (function () {
+            // Flèche du nord : tourne avec la carte si on la fait pivoter
+            var boite = document.createElement('div');
+            boite.className = 'nord ol-unselectable';
+            boite.innerHTML = '<svg viewBox="0 0 80 135" aria-label="Nord">' +
+                '<defs><pattern id="hachures" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
+                '<rect width="3" height="3" fill="#fff"/><rect width="1.2" height="3" fill="#888"/></pattern></defs>' +
+                '<text x="40" y="27" text-anchor="middle" font-family="sans-serif" font-size="34" fill="#000">N</text>' +
+                '<polygon points="40,36 4,130 40,94" fill="url(#hachures)" stroke="#000" stroke-width="1.5"/>' +
+                '<polygon points="40,36 76,130 40,94" fill="#fff" stroke="#000" stroke-width="1.5"/></svg>';
+            map.addControl(new ol.control.Control({ element: boite }));
+            function orienter() {
+                boite.style.transform = 'rotate(' + map.getView().getRotation() + 'rad)';
+            }
+            map.getView().on('change:rotation', orienter);
+            orienter();
+
+            // Molette : zoom immédiat sous le curseur ; pincement au doigt : sans longue animation
+            map.getInteractions().getArray().slice().forEach(function (action) {
+                if (action instanceof ol.interaction.MouseWheelZoom || action instanceof ol.interaction.PinchZoom) {
+                    map.removeInteraction(action);
+                }
+            });
+            map.addInteraction(new ol.interaction.PinchZoom({ duration: 80 }));
+
+            var enZoom = false, fin;
+            map.getViewport().addEventListener('wheel', function (e) {
+                var bulle = e.target.closest('.ol-popup');
+                if (!bulle && e.target.tagName !== 'CANVAS') { return; } // les menus défilent normalement
+                // Une bulle trop longue garde son défilement ; sinon la molette zoome, même au-dessus d'elle
+                var texte = document.getElementById('popup-content');
+                if (bulle && !e.ctrlKey && texte.scrollHeight > texte.clientHeight + 1) { return; }
+                e.preventDefault();
+                document.getElementById('popup').style.display = 'none'; // pas de bulle pendant le zoom
+                var vue = map.getView();
+                // Pendant le geste, les couches sont simplement agrandies ; elles sont redessinées à la fin
+                if (!enZoom) { vue.cancelAnimations(); vue.beginInteraction(); enZoom = true; }
+                var pas = e.deltaY * (e.deltaMode === 1 ? 40 : 1) / (e.ctrlKey ? 40 : 160);
+                vue.adjustZoom(-Math.max(-1, Math.min(1, pas)), map.getEventCoordinate(e));
+                clearTimeout(fin);
+                fin = setTimeout(function () { enZoom = false; vue.endInteraction(); }, 140);
+            }, { passive: false });
+        })();
+        </script>
+        <script>
+        // Déplacement à la souris : seulement tant que le clic gauche reste enfoncé (un simple clic donne les infos)
+        (function () {
+            map.getInteractions().getArray().slice().forEach(function (action) {
+                if (action instanceof ol.interaction.DragPan) { map.removeInteraction(action); }
+            });
+            // Au doigt : déplacement habituel
+            map.addInteraction(new ol.interaction.DragPan({
+                condition: function (evt) { return evt.originalEvent.pointerType === 'touch'; }
+            }));
+
+            var precedent = null;
+            var zone = map.getViewport();
+            zone.addEventListener('pointerdown', function (e) {
+                if (e.pointerType === 'touch' || e.button !== 0) { return; }
+                if (e.target.tagName !== 'CANVAS') { return; } // pas sur les menus ni les infobulles
+                precedent = [e.clientX, e.clientY];
+            }, true);
+            window.addEventListener('pointermove', function (e) {
+                if (!precedent) { return; }
+                if (!e.buttons) { precedent = null; return; } // bouton relâché : on s'arrête
+                var vue = map.getView();
+                var centre = vue.getCenter();
+                var res = vue.getResolution();
+                vue.setCenter([centre[0] - (e.clientX - precedent[0]) * res,
+                               centre[1] + (e.clientY - precedent[1]) * res]);
+                precedent = [e.clientX, e.clientY];
+            });
+            window.addEventListener('pointerup', function () { precedent = null; });
+            window.addEventListener('pointercancel', function () { precedent = null; });
+        })();
+        </script>
+        <style>
+        /* Fonds de carte assombris : 1 = normal, 0.4 = très sombre */
+        .fond-carte canvas { filter: brightness(0.6); }
+        </style>
+        <script>
+        // Traits obliques sur les IRIS sans aucun parc (pct_parcs = 0)
+        (function () {
+            // Reprend le style QGIS : lignes à 315°, couleur #66756b, 0,18 mm tous les 1,5 mm,
+            // sans fond (le fond de carte reste visible)
+            var motif = document.createElement('canvas');
+            motif.width = motif.height = 8;
+            var ctx = motif.getContext('2d');
+            ctx.strokeStyle = '#66756b';
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.moveTo(0, 0); ctx.lineTo(8, 8);
+            ctx.moveTo(7, -1); ctx.lineTo(9, 1);
+            ctx.moveTo(-1, 7); ctx.lineTo(1, 9);
+            ctx.stroke();
+            var hachures = new ol.style.Style({
+                fill: new ol.style.Fill({ color: ctx.createPattern(motif, 'repeat') }),
+                stroke: new ol.style.Stroke({ color: 'rgba(85,85,85,0.7)', width: 0.95 })
+            });
+
+            var couche = lyr_PourcentagedeparcsparIRIS_6;
+            var origine = couche.getStyle();
+            couche.setStyle(function (objet, resolution) {
+                if (Number(objet.get('pct_parcs')) === 0) { return hachures; }
+                return typeof origine === 'function' ? origine.apply(this, arguments) : origine;
+            });
+        })();
+        </script>
+        <script>
+        // Touche Échap : efface les mesures de longueur et d'aire
+        document.addEventListener('keydown', function (e) {
+            if (e.key !== 'Escape') { return; }
+            // Annule le tracé en cours
+            map.getInteractions().getArray().forEach(function (action) {
+                if (action instanceof ol.interaction.Draw) { action.abortDrawing(); }
+            });
+            if (typeof sketch !== 'undefined') { sketch = null; }
+            // Efface les tracés de mesure (et rien d'autre)
+            if (typeof measureLayer !== 'undefined') { measureLayer.getSource().clear(); }
+            // Efface les étiquettes de résultat
+            map.getOverlays().getArray().slice().forEach(function (bulle) {
+                var el = bulle.getElement();
+                if (!el || !/tooltip/.test(el.className)) { return; }
+                if (/static/.test(el.className)) {
+                    map.removeOverlay(bulle);
+                    if (el.parentNode) { el.parentNode.removeChild(el); }
+                } else {
+                    bulle.setPosition(undefined);
+                }
+            });
+        });
+        </script>
+        <script>
+        // Un clic sur un autre bouton referme la mesure et la recherche d'adresse
+        document.addEventListener('click', function (e) {
+            var bouton = e.target.closest && e.target.closest('button');
+            if (!bouton) { return; }
+
+            var mesure = document.querySelector('.measure-control');
+            if (mesure && !mesure.contains(bouton) && typeof measuring !== 'undefined' && measuring) {
+                mesure.querySelector('.measure-button').click();
+            }
+
+            var recherche = document.querySelector('.photon-geocoder-autocomplete');
+            if (recherche && !recherche.contains(bouton)) {
+                recherche.lastChild.style.display = 'none';
+                var champ = recherche.querySelector('input');
+                if (champ) { champ.value = ''; champ.blur(); }
+            }
+        }, true);
+        </script>
+        <script>
+        // Survol de la carte : calculé quand la souris ralentit, et jamais pendant un déplacement
+        (function () {
+            if (typeof onPointerMove !== 'function') { return; }
+            var minuterie;
+            map.un('pointermove', onPointerMove);
+            map.on('pointermove', function (evt) {
+                clearTimeout(minuterie);
+                if (evt.dragging) { return; }
+                minuterie = setTimeout(function () { onPointerMove(evt); }, 40);
+            });
+            // Un survol en attente ne doit pas rouvrir la bulle en plein zoom
+            map.getViewport().addEventListener('wheel', function () { clearTimeout(minuterie); });
+        })();
+        </script>
+        <style>
+        #credits { position: absolute; right: 8px; bottom: 30px; z-index: 1; padding: 4px 10px;
+            background: rgba(255,255,255,.9); color: #000; font: 13px sans-serif; text-align: right; pointer-events: none; }
+        </style>
+        <div id="credits">Réal. Zoltan Gillet</div>
+        <script src="./custom_code/ameliorations.js"></script>
+    </body>
+</html>

@@ -1,0 +1,1 @@
+var json_Mairie_21 = {"type":"FeatureCollection","name":"Mairie_21","crs":{"type":"name","properties":{"name":"urn:ogc:def:crs:OGC:1.3:CRS84"}},"features":[{"type":"Feature","properties":{},"geometry":{"type":"Point","coordinates":[0.19735,48.00749]}}]}

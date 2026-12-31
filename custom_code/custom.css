@@ -1,0 +1,42 @@
+/* Sources et réalisation, en bas à droite */
+#pied { position: absolute; right: 8px; bottom: 30px; z-index: 1; display: flex; flex-direction: column;
+    align-items: flex-end; gap: 4px; max-width: min(430px, 50vw); pointer-events: none; }
+#pied #credits { position: static; }
+#sources { padding: 4px 10px; background: rgba(255,255,255,.9); color: #000; font: 12px/1.35 sans-serif; text-align: right; }
+#map { touch-action: none; -webkit-tap-highlight-color: transparent; }
+@supports (height: 100dvh) { html, body, #map { height: 100dvh !important; } }
+
+@media (max-width: 650px), (max-height: 500px) {
+    #titre-carte { max-width: calc(100% - 120px) !important; padding: 5px 8px !important; }
+    #titre-carte strong { font-size: 16px !important; }
+    #titre-carte span { font-size: 12px !important; }
+    #pied { left: 0; right: 0; bottom: env(safe-area-inset-bottom, 0px); max-width: none; gap: 0; align-items: stretch; }
+    #sources, #pied #credits { font-size: 10px; line-height: 1.3; padding: 2px 8px; text-align: center; }
+    .echelle { bottom: calc(var(--pied, 50px) + 8px + env(safe-area-inset-bottom, 0px)) !important; }
+    .nord { width: 28px !important; bottom: calc(var(--pied, 50px) + 52px + env(safe-area-inset-bottom, 0px)) !important; }
+    .ol-attribution { bottom: calc(var(--pied, 50px) + 8px) !important; }
+    .ol-popup { max-width: 70vw; min-width: 0 !important; font-size: 13px; }
+    #popup-content { max-height: 35vh; overflow: auto; }
+    .layer-switcher.exercices .panel { max-height: 55vh; overflow-y: auto; touch-action: pan-y; }
+}
+@media (pointer: coarse) {
+    .layer-switcher.exercices li.layer { padding: 4px 0; }
+    .layer-switcher.exercices input { width: 18px; height: 18px; }
+    .ol-popup-closer { padding: 6px 10px; }
+}
+/* L'infobulle passe devant le titre */
+#titre-carte { z-index: 0 !important; }
+.ol-overlaycontainer-stopevent { z-index: 1 !important; }
+@media (max-width: 650px), (max-height: 500px) {
+    #bottom-right-container { bottom: calc(var(--pied, 50px) + 4px) !important; }
+}
+.ol-popup.dessous { bottom: auto !important; top: 12px; }
+.ol-popup.dessous:before, .ol-popup.dessous:after { display: none; }
+#popup-content { max-height: 45vh; overflow: auto; }
+/* Sources sur une seule ligne */
+#pied { max-width: calc(100% - 270px); }
+#sources { white-space: nowrap; }
+@media (max-width: 650px), (max-height: 500px) {
+    #pied { max-width: none; }
+    #sources { padding: 2px 4px !important; }
+}

@@ -1,0 +1,1 @@
+var json_GareSNCF_20 = {"type":"FeatureCollection","name":"GareSNCF_20","crs":{"type":"name","properties":{"name":"urn:ogc:def:crs:OGC:1.3:CRS84"}},"features":[{"type":"Feature","properties":{},"geometry":{"type":"Point","coordinates":[0.191876,47.995229]}}]}
