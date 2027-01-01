@@ -9,7 +9,7 @@ var map = new ol.Map({
         minZoom: 1,
         
         projection: new ol.proj.Projection({
-            code: 'EPSG:2154',
+            code: 'EPSG:3857',
             //extent: [486544.000000, 6760599.414769, 495253.400000, 6774358.900000],
             units: 'm'
         })
@@ -17,7 +17,7 @@ var map = new ol.Map({
 });
 
 //initial view - epsg:3857 coordinates if not "Match project CRS"
-map.getView().fit([486544.000000, 6760599.414769, 495253.400000, 6774358.900000], map.getSize());
+map.getView().fit(ol.proj.transformExtent([486544.000000, 6760599.414769, 495253.400000, 6774358.900000], 'EPSG:2154', 'EPSG:3857'), map.getSize());
 
 //change cursor
 function pointerOnFeature(evt) {

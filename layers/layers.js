@@ -7,12 +7,14 @@ var wms_layers = [];
             'title': 'Google Satellite',
             'type':'base',
             'className':'fond-carte',
+            'cacheSize': 1024,
             'opacity': 1.000000,
             
             
             source: new ol.source.XYZ({
             attributions: ' ',
                 url: 'https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}',
+                transition: 0,
                 maxZoom: 20
             })
         });
@@ -21,12 +23,14 @@ var wms_layers = [];
             'title': 'Google Maps',
             'type':'base',
             'className':'fond-carte',
+            'cacheSize': 1024,
             'opacity': 1.000000,
             
             
             source: new ol.source.XYZ({
             attributions: ' ',
                 url: 'https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',
+                transition: 0,
                 maxZoom: 21
             })
         });
@@ -35,18 +39,20 @@ var wms_layers = [];
             'title': 'ESRI World Topographic Map',
             'type':'base',
             'className':'fond-carte',
+            'cacheSize': 1024,
             'opacity': 1.000000,
             
             
             source: new ol.source.XYZ({
             attributions: ' ',
                 url: 'https://services.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
+                transition: 0,
                 maxZoom: 19
             })
         });
 var format_Occupationdessolsen2019_3 = new ol.format.GeoJSON();
 var features_Occupationdessolsen2019_3 = format_Occupationdessolsen2019_3.readFeatures(json_Occupationdessolsen2019_3, 
-            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:2154'});
+            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
 var jsonSource_Occupationdessolsen2019_3 = new ol.source.Vector({
     attributions: ' ',
 });
@@ -66,7 +72,7 @@ var lyr_Occupationdessolsen2019_3 = new ol.layer.Vector({
     <img src="styles/legend/Occupationdessolsen2019_3_5.png" /> Surfaces artificialisées (routes, parkings, etc.)<br />' });
 var format_Occupationdessolsen1969_4 = new ol.format.GeoJSON();
 var features_Occupationdessolsen1969_4 = format_Occupationdessolsen1969_4.readFeatures(json_Occupationdessolsen1969_4, 
-            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:2154'});
+            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
 var jsonSource_Occupationdessolsen1969_4 = new ol.source.Vector({
     attributions: ' ',
 });
@@ -87,7 +93,7 @@ var lyr_Occupationdessolsen1969_4 = new ol.layer.Vector({
     <img src="styles/legend/Occupationdessolsen1969_4_6.png" /> Surfaces artificialisées (routes, parkings, etc.)<br />' });
 var format_tampon_5 = new ol.format.GeoJSON();
 var features_tampon_5 = format_tampon_5.readFeatures(json_tampon_5, 
-            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:2154'});
+            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
 var jsonSource_tampon_5 = new ol.source.Vector({
     attributions: ' ',
 });
@@ -102,7 +108,7 @@ var lyr_tampon_5 = new ol.layer.Vector({
             });
 var format_PourcentagedeparcsparIRIS_6 = new ol.format.GeoJSON();
 var features_PourcentagedeparcsparIRIS_6 = format_PourcentagedeparcsparIRIS_6.readFeatures(json_PourcentagedeparcsparIRIS_6, 
-            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:2154'});
+            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
 var jsonSource_PourcentagedeparcsparIRIS_6 = new ol.source.Vector({
     attributions: ' ',
 });
@@ -122,7 +128,7 @@ var lyr_PourcentagedeparcsparIRIS_6 = new ol.layer.Vector({
     <img src="styles/legend/PourcentagedeparcsparIRIS_6_5.png" /> Pas de présence de parcs<br />' });
 var format_LeMans_7 = new ol.format.GeoJSON();
 var features_LeMans_7 = format_LeMans_7.readFeatures(json_LeMans_7, 
-            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:2154'});
+            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
 var jsonSource_LeMans_7 = new ol.source.Vector({
     attributions: ' ',
 });
@@ -137,7 +143,7 @@ var lyr_LeMans_7 = new ol.layer.Vector({
             });
 var format_DensitdepopulationparIRIS_8 = new ol.format.GeoJSON();
 var features_DensitdepopulationparIRIS_8 = format_DensitdepopulationparIRIS_8.readFeatures(json_DensitdepopulationparIRIS_8, 
-            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:2154'});
+            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
 var jsonSource_DensitdepopulationparIRIS_8 = new ol.source.Vector({
     attributions: ' ',
 });
@@ -156,7 +162,7 @@ var lyr_DensitdepopulationparIRIS_8 = new ol.layer.Vector({
     <img src="styles/legend/DensitdepopulationparIRIS_8_4.png" /> 9047 - 12226 hab/km²<br />' });
 var format_LeMans_9 = new ol.format.GeoJSON();
 var features_LeMans_9 = format_LeMans_9.readFeatures(json_LeMans_9, 
-            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:2154'});
+            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
 var jsonSource_LeMans_9 = new ol.source.Vector({
     attributions: ' ',
 });
@@ -171,7 +177,7 @@ var lyr_LeMans_9 = new ol.layer.Vector({
             });
 var format_CLC5classes_10 = new ol.format.GeoJSON();
 var features_CLC5classes_10 = format_CLC5classes_10.readFeatures(json_CLC5classes_10, 
-            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:2154'});
+            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
 var jsonSource_CLC5classes_10 = new ol.source.Vector({
     attributions: ' ',
 });
@@ -188,7 +194,7 @@ var lyr_CLC5classes_10 = new ol.layer.Vector({
     <img src="styles/legend/CLC5classes_10_2.png" /> Forêts et milieux semi-naturels<br />' });
 var format_PleAutomobileTechnologique_11 = new ol.format.GeoJSON();
 var features_PleAutomobileTechnologique_11 = format_PleAutomobileTechnologique_11.readFeatures(json_PleAutomobileTechnologique_11, 
-            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:2154'});
+            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
 var jsonSource_PleAutomobileTechnologique_11 = new ol.source.Vector({
     attributions: ' ',
 });
@@ -210,7 +216,7 @@ var lyr_PleAutomobileTechnologique_11 = new ol.layer.Vector({
     <img src="styles/legend/PleAutomobileTechnologique_11_7.png" /> Technoparc des Hunaudières<br />' });
 var format_Centreville_12 = new ol.format.GeoJSON();
 var features_Centreville_12 = format_Centreville_12.readFeatures(json_Centreville_12, 
-            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:2154'});
+            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
 var jsonSource_Centreville_12 = new ol.source.Vector({
     attributions: ' ',
 });
@@ -225,7 +231,7 @@ var lyr_Centreville_12 = new ol.layer.Vector({
             });
 var format_CitPlantagent_13 = new ol.format.GeoJSON();
 var features_CitPlantagent_13 = format_CitPlantagent_13.readFeatures(json_CitPlantagent_13, 
-            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:2154'});
+            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
 var jsonSource_CitPlantagent_13 = new ol.source.Vector({
     attributions: ' ',
 });
@@ -240,7 +246,7 @@ var lyr_CitPlantagent_13 = new ol.layer.Vector({
             });
 var format_Coursdeauprincipaux_14 = new ol.format.GeoJSON();
 var features_Coursdeauprincipaux_14 = format_Coursdeauprincipaux_14.readFeatures(json_Coursdeauprincipaux_14, 
-            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:2154'});
+            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
 var jsonSource_Coursdeauprincipaux_14 = new ol.source.Vector({
     attributions: ' ',
 });
@@ -256,7 +262,7 @@ var lyr_Coursdeauprincipaux_14 = new ol.layer.Vector({
     <img src="styles/legend/Coursdeauprincipaux_14_1.png" /> La Sarthe<br />' });
 var format_Aroport_15 = new ol.format.GeoJSON();
 var features_Aroport_15 = format_Aroport_15.readFeatures(json_Aroport_15, 
-            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:2154'});
+            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
 var jsonSource_Aroport_15 = new ol.source.Vector({
     attributions: ' ',
 });
@@ -271,7 +277,7 @@ var lyr_Aroport_15 = new ol.layer.Vector({
             });
 var format_Routesimportantes_16 = new ol.format.GeoJSON();
 var features_Routesimportantes_16 = format_Routesimportantes_16.readFeatures(json_Routesimportantes_16, 
-            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:2154'});
+            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
 var jsonSource_Routesimportantes_16 = new ol.source.Vector({
     attributions: ' ',
 });
@@ -286,7 +292,7 @@ var lyr_Routesimportantes_16 = new ol.layer.Vector({
             });
 var format_Voiesdetrain_17 = new ol.format.GeoJSON();
 var features_Voiesdetrain_17 = format_Voiesdetrain_17.readFeatures(json_Voiesdetrain_17, 
-            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:2154'});
+            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
 var jsonSource_Voiesdetrain_17 = new ol.source.Vector({
     attributions: ' ',
 });
@@ -301,7 +307,7 @@ var lyr_Voiesdetrain_17 = new ol.layer.Vector({
             });
 var format_Voiesdetramway_18 = new ol.format.GeoJSON();
 var features_Voiesdetramway_18 = format_Voiesdetramway_18.readFeatures(json_Voiesdetramway_18, 
-            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:2154'});
+            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
 var jsonSource_Voiesdetramway_18 = new ol.source.Vector({
     attributions: ' ',
 });
@@ -316,7 +322,7 @@ var lyr_Voiesdetramway_18 = new ol.layer.Vector({
             });
 var format_Arrtsdetramway_19 = new ol.format.GeoJSON();
 var features_Arrtsdetramway_19 = format_Arrtsdetramway_19.readFeatures(json_Arrtsdetramway_19, 
-            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:2154'});
+            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
 var jsonSource_Arrtsdetramway_19 = new ol.source.Vector({
     attributions: ' ',
 });
@@ -331,7 +337,7 @@ var lyr_Arrtsdetramway_19 = new ol.layer.Vector({
             });
 var format_GareSNCF_20 = new ol.format.GeoJSON();
 var features_GareSNCF_20 = format_GareSNCF_20.readFeatures(json_GareSNCF_20, 
-            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:2154'});
+            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
 var jsonSource_GareSNCF_20 = new ol.source.Vector({
     attributions: ' ',
 });
@@ -346,7 +352,7 @@ var lyr_GareSNCF_20 = new ol.layer.Vector({
             });
 var format_Mairie_21 = new ol.format.GeoJSON();
 var features_Mairie_21 = format_Mairie_21.readFeatures(json_Mairie_21, 
-            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:2154'});
+            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
 var jsonSource_Mairie_21 = new ol.source.Vector({
     attributions: ' ',
 });
@@ -361,7 +367,7 @@ var lyr_Mairie_21 = new ol.layer.Vector({
             });
 var format_LeMans_22 = new ol.format.GeoJSON();
 var features_LeMans_22 = format_LeMans_22.readFeatures(json_LeMans_22, 
-            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:2154'});
+            {dataProjection: 'EPSG:4326', featureProjection: 'EPSG:3857'});
 var jsonSource_LeMans_22 = new ol.source.Vector({
     attributions: ' ',
 });

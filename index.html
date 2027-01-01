@@ -2,6 +2,8 @@
 <html lang="fr">
     <head>
         <meta charset="utf-8">
+        <link rel="preconnect" href="https://mt1.google.com">
+        <link rel="preconnect" href="https://services.arcgisonline.com">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <meta name="viewport" content="initial-scale=1,user-scalable=no,maximum-scale=1,width=device-width,viewport-fit=cover">
         <meta name="mobile-web-app-capable" content="yes">
@@ -255,16 +257,37 @@
                     var source = choisi.getSource();
                     var niveau = source.getTileGrid().getMaxZoom();
                     var vue = map.getView();
-                    // Taille au sol d'un pixel de tuile à la latitude du Mans
-                    var resolution = 156543.034 * Math.cos(48 * Math.PI / 180) / Math.pow(2, niveau);
-                    var max = vue.getZoomForResolution(resolution);
+                    // (la carte est dans la même projection que les fonds : niveau de tuiles = niveau de zoom)
+                    var max = niveau;
                     vue.setMaxZoom(max);
                     if (vue.getZoom() > max) { vue.setZoom(max); }
                 };
 
                 // Charge aussi les niveaux de zoom inférieurs : leurs tuiles agrandies
                 // bouchent les trous pendant que les tuiles nettes arrivent
-                fonds.forEach(function (f) { if (f.setPreload) { f.setPreload(Infinity); } });
+                fonds.forEach(function (f) {
+                    if (f.setPreload) { f.setPreload(2); } // 2 niveaux suffisent, sans saturer le réseau
+
+                    // Assombrit les dalles directement dans le dessin (un filtre CSS ralentit chaque image)
+                    f.on('postrender', function (e) {
+                        var ctx = e.context;
+                        ctx.save();
+                        ctx.setTransform(1, 0, 0, 1, 0, 0);
+                        ctx.globalCompositeOperation = 'source-atop';
+                        ctx.fillStyle = 'rgba(0,0,0,0.4)';
+                        ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+                        ctx.restore();
+                    });
+
+                    // Une dalle qui échoue est redemandée (3 essais) au lieu de rester vide
+                    var essais = new WeakMap();
+                    f.getSource().on('tileloaderror', function (e) {
+                        var n = (essais.get(e.tile) || 0) + 1;
+                        if (n > 3) { return; }
+                        essais.set(e.tile, n);
+                        setTimeout(function () { e.tile.load(); }, 800 * n);
+                    });
+                });
 
                 var li = document.createElement('li');
                 li.className = 'group';
@@ -466,7 +489,7 @@
         </script>
         <style>
         /* Fonds de carte assombris : 1 = normal, 0.4 = très sombre */
-        .fond-carte canvas { filter: brightness(0.6); }
+        
         </style>
         <script>
         // Traits obliques sur les IRIS sans aucun parc (pct_parcs = 0)
