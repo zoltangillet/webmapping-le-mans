@@ -130,23 +130,37 @@
         }
     }
 
-    function effacer() { surligner(null); }
+    // Une infobulle « figée » par un clic reste affichée jusqu'à Échap, la croix ou un clic à côté
+    function figer(etat) {
+        window.bulleFigee = etat;
+        container.classList.toggle('figee', etat);
+    }
+    function effacer() { if (!window.bulleFigee) { surligner(null); } }
+    function liberer() { figer(false); surligner(null); }
+    function fermerBulle() { liberer(); container.style.display = 'none'; }
 
     // Souris : au survol (la fonction d'origine est remplacée)
     window.onPointerMove = function (evt) {
-        if (evt.originalEvent.pointerType !== 'touch') { infos(evt, false); }
+        if (!window.bulleFigee && evt.originalEvent.pointerType !== 'touch') { infos(evt, false); }
     };
-    // Doigt : un toucher affiche l'infobulle et la surbrillance
+    // Clic ou toucher : l'infobulle reste affichée pour pouvoir la lire et la faire défiler
     map.on('singleclick', function (evt) {
-        if (evt.originalEvent.pointerType === 'touch') { infos(evt, true); }
+        if ((typeof measuring !== 'undefined' && measuring) || sketch) { return; }
+        figer(false);
+        infos(evt, evt.originalEvent.pointerType === 'touch');
+        figer(container.style.display === 'block');
+        if (window.bulleFigee) { content.scrollTop = 0; }
     });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { fermerBulle(); } });
+    // Un clic sur l'infobulle elle-même la fige aussi
+    container.addEventListener('click', function (e) { if (e.target.id !== 'popup-closer') { figer(true); } });
 
     map.getViewport().addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { effacer(); } });
     map.getViewport().addEventListener('wheel', effacer);
-    document.getElementById('popup-closer').addEventListener('click', effacer);
+    document.getElementById('popup-closer').addEventListener('click', liberer);
     document.addEventListener('change', function (e) {
         if (e.target.name === 'exercice') { majSources(+e.target.id.split('-')[1]); }
-        effacer();
+        fermerBulle();
     });
 
     // Au doigt, chaque bouton réagissait deux fois (touchstart puis click) : on ne garde que click

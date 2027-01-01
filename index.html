@@ -411,7 +411,7 @@
                 var texte = document.getElementById('popup-content');
                 if (bulle && !e.ctrlKey && texte.scrollHeight > texte.clientHeight + 1) { return; }
                 e.preventDefault();
-                document.getElementById('popup').style.display = 'none'; // pas de bulle pendant le zoom
+                if (!window.bulleFigee) { document.getElementById('popup').style.display = 'none'; } // une bulle figée reste
                 var vue = map.getView();
                 // Pendant le geste, les couches sont simplement agrandies ; elles sont redessinées à la fin
                 if (!enZoom) { vue.cancelAnimations(); vue.beginInteraction(); enZoom = true; }

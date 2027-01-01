@@ -52,3 +52,7 @@
     #pied #sources, #pied #credits { text-align: center; }
     .nord { width: 34px !important; }
 }
+
+/* Infobulle figée après un clic : contour bleu, défilement possible (souris et doigt) */
+.ol-popup.figee { border: 2px solid #1f6feb; }
+#popup-content { touch-action: pan-y; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
