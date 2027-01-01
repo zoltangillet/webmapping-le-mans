@@ -247,6 +247,10 @@
                 var choisirFond = function (choisi) {
                     if (groupe) { groupe.setVisible(true); }
                     fonds.forEach(function (f) { f.setVisible(f === choisi); });
+                    // Teinte affichée là où les tuiles ne sont pas encore arrivées (au lieu du blanc),
+                    // proche de la couleur moyenne du fond assombri
+                    map.getTargetElement().style.backgroundColor =
+                        /satellite/i.test(choisi.get('title')) ? '#30382b' : '#8f8e88';
                     // Zoom maximal : le dernier niveau de tuiles du fond choisi
                     var source = choisi.getSource();
                     var niveau = source.getTileGrid().getMaxZoom();
@@ -257,6 +261,10 @@
                     vue.setMaxZoom(max);
                     if (vue.getZoom() > max) { vue.setZoom(max); }
                 };
+
+                // Charge aussi les niveaux de zoom inférieurs : leurs tuiles agrandies
+                // bouchent les trous pendant que les tuiles nettes arrivent
+                fonds.forEach(function (f) { if (f.setPreload) { f.setPreload(Infinity); } });
 
                 var li = document.createElement('li');
                 li.className = 'group';
