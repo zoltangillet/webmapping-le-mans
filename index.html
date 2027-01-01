@@ -117,15 +117,50 @@
                         Math.max(etendue[2], c[2]), Math.max(etendue[3], c[3])];
                     marge = 40; // léger dézoom en plus
                 }
-                // En haut, on réserve la place prise par le titre
-                var haut = bandeau.offsetTop + bandeau.offsetHeight + marge;
-                // À droite, on réserve la place de la liste quand elle est ouverte (sauf petit écran)
-                var liste = document.querySelector('.layer-switcher.exercices.shown');
-                var droite = liste && map.getSize()[0] > 700 ? liste.offsetWidth + marge : marge;
-                // En bas, on réserve la place prise par le cadre des sources
+                // Zone libre de l'écran : la carte est centrée dedans, sans passer sous les boutons,
+                // le titre, la liste des couches, l'échelle, la flèche ni les sources
+                var cadre = map.getTargetElement().getBoundingClientRect();
+                var L = cadre.width, H = cadre.height;
+                function rect(el) {
+                    var r = el.getBoundingClientRect();
+                    return { g: r.left - cadre.left, d: r.right - cadre.left, h: r.top - cadre.top, b: r.bottom - cadre.top };
+                }
+                // Boutons et flèche du nord, à gauche
+                var gauche = 0;
+                Array.prototype.forEach.call(document.querySelectorAll('.ol-control, .nord'), function (el) {
+                    var r = rect(el);
+                    if (r.d - r.g > 0 && r.d - r.g < 90 && r.d < L / 3) { gauche = Math.max(gauche, r.d); }
+                });
+                gauche += 10;
+                var droite = gauche; // liste fermée : carte au milieu de l'écran
                 var pied = document.getElementById('pied');
-                var bas = pied ? map.getTargetElement().getBoundingClientRect().bottom - pied.getBoundingClientRect().top + marge : marge;
-                map.getView().fit(etendue, { size: map.getSize(), padding: [haut, droite, bas, marge] });
+                var echelle = document.querySelector('.echelle');
+                var bas = H - Math.min(pied ? rect(pied).h : H, echelle ? rect(echelle).h : H) + Math.min(marge, 12);
+
+                var panneauOuvert = document.querySelector('.layer-switcher.exercices.shown .panel');
+                var telephoneDebout = L <= 700 && H > L;
+                bandeau.style.left = bandeau.style.maxWidth = bandeau.style.width = '';
+                if (panneauOuvert) { panneauOuvert.style.marginTop = ''; }
+                var haut;
+                if (panneauOuvert && !telephoneDebout) {
+                    // Liste à droite : la carte et le titre se centrent dans l'espace restant
+                    droite = L - rect(panneauOuvert).g + 10;
+                    var libre = L - gauche - droite;
+                    bandeau.style.left = (gauche + libre / 2) + 'px';
+                    bandeau.style.width = 'max-content';
+                    bandeau.style.setProperty('max-width', (libre - 40) + 'px', 'important');
+                }
+                haut = rect(bandeau).b + Math.min(marge, 12);
+                if (panneauOuvert && telephoneDebout) {
+                    // Téléphone en hauteur : la liste passe sous le titre, la carte sous la liste
+                    var decalage = haut - rect(panneauOuvert).h;
+                    if (decalage > 0) { panneauOuvert.style.marginTop = decalage + 'px'; }
+                    haut = rect(panneauOuvert).b + 10;
+                    gauche = droite = 20;
+                    var nord = document.querySelector('.nord');
+                    if (nord) { gauche = droite = rect(nord).d + 6; }
+                }
+                map.getView().fit(etendue, { size: map.getSize(), padding: [haut, droite, bas, gauche] });
             }
 
             // Couches « l'une ou l'autre » : seule la première est affichée au départ

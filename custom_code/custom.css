@@ -56,3 +56,8 @@
 /* Infobulle figée après un clic : contour bleu, défilement possible (souris et doigt) */
 .ol-popup.figee { border: 2px solid #1f6feb; }
 #popup-content { touch-action: pan-y; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+
+/* Téléphone en hauteur : liste des couches moins haute, pour laisser voir la carte dessous */
+@media (max-width: 700px) and (orientation: portrait) {
+    .layer-switcher.exercices .panel { max-height: 36vh !important; overflow-y: auto; touch-action: pan-y; }
+}
