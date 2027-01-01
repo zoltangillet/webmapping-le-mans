@@ -7,7 +7,7 @@ function categories_CLC5classes_10(feature, value, size, resolution, labelText,
     switch(valueStr) {
         case '1':
             return [ new ol.style.Style({
-        stroke: new ol.style.Stroke({color: 'rgba(244,182,176,1.0)', lineDash: null, lineCap: 'butt', lineJoin: 'miter', width: 0.38}),fill: new ol.style.Fill({color: 'rgba(244,182,176,1.0)'}),
+        stroke: new ol.style.Stroke({color: 'rgba(244,182,176,1.0)', lineDash: null, lineCap: 'butt', lineJoin: 'round', width: 1.2}),fill: new ol.style.Fill({color: 'rgba(244,182,176,1.0)'}),
         text: createTextStyle(feature, resolution, labelText, labelFont,
                               labelFill, placement, bufferColor,
                               bufferWidth, textAlign, offsetX, offsetY, overflow, repeat)
@@ -16,7 +16,7 @@ function categories_CLC5classes_10(feature, value, size, resolution, labelText,
 
         case '2':
             return [ new ol.style.Style({
-        stroke: new ol.style.Stroke({color: 'rgba(255,242,174,1.0)', lineDash: null, lineCap: 'butt', lineJoin: 'miter', width: 0.38}),fill: new ol.style.Fill({color: 'rgba(255,242,174,1.0)'}),
+        stroke: new ol.style.Stroke({color: 'rgba(255,242,174,1.0)', lineDash: null, lineCap: 'butt', lineJoin: 'round', width: 1.2}),fill: new ol.style.Fill({color: 'rgba(255,242,174,1.0)'}),
         text: createTextStyle(feature, resolution, labelText, labelFont,
                               labelFill, placement, bufferColor,
                               bufferWidth, textAlign, offsetX, offsetY, overflow, repeat)
@@ -25,7 +25,7 @@ function categories_CLC5classes_10(feature, value, size, resolution, labelText,
 
         case '3':
             return [ new ol.style.Style({
-        stroke: new ol.style.Stroke({color: 'rgba(143,197,138,1.0)', lineDash: null, lineCap: 'butt', lineJoin: 'miter', width: 0.38}),fill: new ol.style.Fill({color: 'rgba(143,197,138,1.0)'}),
+        stroke: new ol.style.Stroke({color: 'rgba(143,197,138,1.0)', lineDash: null, lineCap: 'butt', lineJoin: 'round', width: 1.2}),fill: new ol.style.Fill({color: 'rgba(143,197,138,1.0)'}),
         text: createTextStyle(feature, resolution, labelText, labelFont,
                               labelFill, placement, bufferColor,
                               bufferWidth, textAlign, offsetX, offsetY, overflow, repeat)
