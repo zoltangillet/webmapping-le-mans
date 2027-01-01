@@ -178,3 +178,10 @@
     mesurer();
     window.recadrer();
 })();
+
+/* Pas de simplification des polygones à l'affichage : OpenLayers simplifie chaque polygone séparément,
+   ce qui décale les limites communes et laisse voir le fond de carte entre deux zones voisines */
+(function () {
+    ol.geom.Polygon.prototype.getSimplifiedGeometryInternal = function () { return this; };
+    ol.geom.MultiPolygon.prototype.getSimplifiedGeometryInternal = function () { return this; };
+})();
