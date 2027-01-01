@@ -120,7 +120,10 @@
                 // À droite, on réserve la place de la liste quand elle est ouverte (sauf petit écran)
                 var liste = document.querySelector('.layer-switcher.exercices.shown');
                 var droite = liste && map.getSize()[0] > 700 ? liste.offsetWidth + marge : marge;
-                map.getView().fit(etendue, { size: map.getSize(), padding: [haut, droite, window.innerWidth <= 650 ? marge + 60 : marge, marge] });
+                // En bas, on réserve la place prise par le cadre des sources
+                var pied = document.getElementById('pied');
+                var bas = pied ? map.getTargetElement().getBoundingClientRect().bottom - pied.getBoundingClientRect().top + marge : marge;
+                map.getView().fit(etendue, { size: map.getSize(), padding: [haut, droite, bas, marge] });
             }
 
             // Couches « l'une ou l'autre » : seule la première est affichée au départ
@@ -147,6 +150,8 @@
             }
 
             var actif = null;
+            // Appelé une fois les sources écrites, pour connaître la hauteur de leur cadre
+            window.recadrer = function () { if (actif) { cadrer(actif); } };
             function afficher(choisi) {
                 if (actif) {
                     actif.etat.forEach(function (e) { e.visible = e.couche.getVisible(); });

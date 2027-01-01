@@ -14,7 +14,7 @@
     var credits = document.getElementById('credits');
     credits.parentNode.insertBefore(pied, credits);
     pied.appendChild(credits);
-    function majSources(i) { document.getElementById('sources').innerHTML = 'Sources : ' + sources[i]; ajuster(); }
+    function majSources(i) { document.getElementById('sources').innerHTML = 'Sources : ' + sources[i]; ajuster(); window.recadrer(); }
     // Réduit la police juste assez pour que les sources tiennent sur une ligne
     function ajuster() {
         var el = document.getElementById('sources');
@@ -162,4 +162,5 @@
     if (window.ResizeObserver) { new ResizeObserver(mesurer).observe(pied); }
     window.addEventListener('resize', mesurer);
     mesurer();
+    window.recadrer();
 })();
