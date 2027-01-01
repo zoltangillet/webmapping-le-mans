@@ -252,7 +252,7 @@
                     // Teinte affichée là où les tuiles ne sont pas encore arrivées (au lieu du blanc),
                     // proche de la couleur moyenne du fond assombri
                     map.getTargetElement().style.backgroundColor =
-                        /satellite/i.test(choisi.get('title')) ? '#30382b' : '#8f8e88';
+                        /satellite/i.test(choisi.get('title')) ? '#282f24' : '#777671';
                     // Zoom maximal : le dernier niveau de tuiles du fond choisi
                     var source = choisi.getSource();
                     var niveau = source.getTileGrid().getMaxZoom();
@@ -274,7 +274,7 @@
                         ctx.save();
                         ctx.setTransform(1, 0, 0, 1, 0, 0);
                         ctx.globalCompositeOperation = 'source-atop';
-                        ctx.fillStyle = 'rgba(0,0,0,0.4)';
+                        ctx.fillStyle = 'rgba(0,0,0,0.5)';
                         ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
                         ctx.restore();
                     });
