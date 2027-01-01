@@ -40,3 +40,15 @@
     #pied { max-width: none; }
     #sources { padding: 2px 4px !important; }
 }
+
+/* Sources et réalisation dans un seul cadre */
+#pied { background: rgba(255,255,255,.9); gap: 0; padding: 3px 0; align-items: stretch; }
+#pied #sources, #pied #credits { background: none; text-align: right; }
+#sources a { color: #0645ad; pointer-events: auto; }
+/* Flèche du nord : à faire glisser pour pivoter la carte */
+.nord { pointer-events: auto !important; cursor: grab; touch-action: none; }
+.nord:active { cursor: grabbing; }
+@media (max-width: 650px), (max-height: 500px) {
+    #pied #sources, #pied #credits { text-align: center; }
+    .nord { width: 34px !important; }
+}

@@ -12,7 +12,8 @@ var wms_layers = [];
             
             source: new ol.source.XYZ({
             attributions: ' ',
-                url: 'https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}'
+                url: 'https://mt1.google.com/vt/lyrs=s&x={x}&y={y}&z={z}',
+                maxZoom: 20
             })
         });
 
@@ -25,12 +26,13 @@ var wms_layers = [];
             
             source: new ol.source.XYZ({
             attributions: ' ',
-                url: 'https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}'
+                url: 'https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',
+                maxZoom: 21
             })
         });
 
         var lyr_WorldTopoMap_2 = new ol.layer.Tile({
-            'title': 'World Topo Map',
+            'title': 'ESRI World Topographic Map',
             'type':'base',
             'className':'fond-carte',
             'opacity': 1.000000,
@@ -38,7 +40,8 @@ var wms_layers = [];
             
             source: new ol.source.XYZ({
             attributions: ' ',
-                url: 'http://services.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}'
+                url: 'http://services.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',
+                maxZoom: 19
             })
         });
 var format_Occupationdessolsen2019_3 = new ol.format.GeoJSON();
@@ -93,9 +96,9 @@ var lyr_tampon_5 = new ol.layer.Vector({
                 declutter: false,
                 source:jsonSource_tampon_5, 
                 style: style_tampon_5,
-                popuplayertitle: 'Zone tampon de 500 m',
+                popuplayertitle: 'Zone tampon de 500 m de rayon',
                 interactive: false,
-                title: '<img src="styles/legend/tampon_5.png" /> Zone tampon de 500 m'
+                title: '<img src="styles/legend/tampon_5.png" /> Zone tampon de 500 m de rayon'
             });
 var format_PourcentagedeparcsparIRIS_6 = new ol.format.GeoJSON();
 var features_PourcentagedeparcsparIRIS_6 = format_PourcentagedeparcsparIRIS_6.readFeatures(json_PourcentagedeparcsparIRIS_6, 

@@ -2,8 +2,9 @@
 (function () {
     // ---------- Sources propres à chaque exercice ----------
     var sources = [
-        'IGN, BD TOPO® 2026 ; © OpenStreetMap, contributeurs ; CORINE Land Cover 2018.',
-        'INSEE, Recensement de la population 2023 ; IGN–INSEE, Contours… IRIS® 2026.',
+        'CORINE Land Cover 2018 ; IGN, BD TOPO® 2026 ; © OpenStreetMap, contributeurs ; Plotaroute, ' +
+            'Matthew Potter, tracés GPX des circuits.',
+        'IGN–INSEE, Contours… IRIS® 2026 ; INSEE, Recensement de la population 2023.',
         'IGN, BD TOPO® 2026 ; IGN–INSEE, Contours… IRIS® 2026 ; © OpenStreetMap, contributeurs.',
         'IGN, photographies aériennes historiques de 1969 et 2019.'
     ];
@@ -13,16 +14,19 @@
     var credits = document.getElementById('credits');
     credits.parentNode.insertBefore(pied, credits);
     pied.appendChild(credits);
-    function majSources(i) { document.getElementById('sources').textContent = 'Sources : ' + sources[i]; ajuster(); }
+    function majSources(i) { document.getElementById('sources').innerHTML = 'Sources : ' + sources[i]; ajuster(); }
     // Réduit la police juste assez pour que les sources tiennent sur une ligne
     function ajuster() {
         var el = document.getElementById('sources');
         el.style.fontSize = '';
+        el.style.whiteSpace = '';
         var taille = parseFloat(getComputedStyle(el).fontSize);
-        while (el.scrollWidth > el.clientWidth && taille > 5) {
+        while (el.scrollWidth > el.clientWidth && taille > 10) {
             taille -= 0.25;
             el.style.setProperty('font-size', taille + 'px', 'important');
         }
+        // Toujours trop long : passage à la ligne plutôt qu'un texte illisible
+        if (el.scrollWidth > el.clientWidth) { el.style.whiteSpace = 'normal'; }
     }
     majSources(0);
 
